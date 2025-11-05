@@ -356,8 +356,7 @@ class LoggingContextFilter:
         context_store = CONTEXT_STORE_CLASS()
         context = context_store.get()
         for name, value in context.items():
-            if name not in self.IGNORED_VARIABLE_NAMES:
-                setattr(record, name, value)
+            pass
         return 1
 
 
