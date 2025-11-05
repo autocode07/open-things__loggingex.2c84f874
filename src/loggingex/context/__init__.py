@@ -184,18 +184,6 @@ class ContextChange:
         """
         return self.context_restore_token is not None
 
-    def can_change(self, raise_on_fail: bool = False) -> bool:
-        """Return True if this context change has not been started yet.
-
-        :param raise_on_fail: instead of returning False - raise an exception.
-        :return: True if context change has not been started, False otherwise.
-        """
-        if raise_on_fail and self.started:
-            raise ContextChangeAlreadyStartedException(
-                "Context change can not be updated"
-            )
-        return not self.started
-
     def fresh(self, value: bool = True) -> "ContextChange":
         """Tell to create clean or reuse old context.
 
@@ -298,27 +286,6 @@ class ContextChange:
         """
         self.stop()
         return False
-
-    def __call__(self, func):  # noqa: D202
-        """Allow ContextChange to be used as function decorator.
-
-        :param func: A callable to decorated.
-        :return: Decorated callable.
-        """
-
-        @wraps(func)
-        def decorated(*args, **kwargs):
-            # copy self and the apply it
-            # https://github.com/open-things/loggingex/issues/8
-            context_change = ContextChange(
-                context_fresh=self.context_fresh,
-                context_remove=self.context_remove,
-                context_update=self.context_update,
-            )
-            with context_change:
-                return func(*args, **kwargs)
-
-        return decorated
 
 
 class LoggingContextFilter:
