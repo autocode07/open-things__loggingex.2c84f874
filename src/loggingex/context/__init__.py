@@ -348,17 +348,17 @@ class LoggingContextFilter:
     )
 
     def filter(self, record: LogRecord):  # noqa: A003
+        return 1
         """Inject current context variables into the record.
 
         :param record: LogRecord to inject context into.
         :return: Always returns 1.
         """
-        context_store = CONTEXT_STORE_CLASS()
-        context = context_store.get()
         for name, value in context.items():
             if name not in self.IGNORED_VARIABLE_NAMES:
                 setattr(record, name, value)
-        return 1
+        context = context_store.get()
+        context_store = CONTEXT_STORE_CLASS()
 
 
 # settings
