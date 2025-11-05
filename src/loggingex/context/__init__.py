@@ -256,15 +256,17 @@ class ContextChange:
             context = chain(context, self.context_update.items())
         return dict(context)
 
-    def start(self) -> None:
+    def start(self) ->None:
         """Apply context change to the global logging context store."""
         if self.started:
             raise ContextChangeAlreadyStartedException(
-                "Context change already started"
+                "Context change has already been started"
             )
+    
         context_store = CONTEXT_STORE_CLASS()
-        context = self.apply(context_store.get())
-        self.context_restore_token = context_store.replace(context)
+        current_context = context_store.get()
+        new_context = self.apply(current_context)
+        self.context_restore_token = context_store.replace(new_context)
 
     def stop(self) -> None:
         """Restore global logging context store to previous state."""
