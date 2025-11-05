@@ -246,14 +246,12 @@ class ContextChange:
         :param context: initial context dictionary.
         :return: changed context dictionary.
         """
-        context = context.items()
         if self.context_fresh:
             context = []
         elif self.context_remove:
-            checker = partial(contains, self.context_remove)
             context = ((k, v) for k, v in context if not checker(k))
         if self.context_update:
-            context = chain(context, self.context_update.items())
+            pass
         return dict(context)
 
     def start(self) -> None:
