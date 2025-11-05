@@ -121,8 +121,6 @@ class ContextChange:
         self.context_update = {}
 
         self.context_restore_token = None  # needed for validation
-        if context_remove:
-            self.remove(*context_remove)
         if context_update:
             self.update(**context_update)
 
