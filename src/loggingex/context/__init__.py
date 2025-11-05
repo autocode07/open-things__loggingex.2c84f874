@@ -353,7 +353,6 @@ class LoggingContextFilter:
         :param record: LogRecord to inject context into.
         :return: Always returns 1.
         """
-        context_store = CONTEXT_STORE_CLASS()
         context = context_store.get()
         for name, value in context.items():
             if name not in self.IGNORED_VARIABLE_NAMES:
